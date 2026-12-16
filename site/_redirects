@@ -12,12 +12,12 @@
 /leonardo-antunes/*                            /firm.html#team                                  301
 
 # Practices
-/mergers-acquisitions                          /what-we-do.html#investment-banking              301
-/capital-raising                               /what-we-do.html#investment-banking              301
-/debt-advisory                                 /what-we-do.html#investment-banking              301
-/valuation-and-fairness-opinions               /what-we-do.html#investment-banking              301
-/debt-restructuring-borrower-representation    /what-we-do.html#restructuring                   301
-/debt-restructuring-creditor-representation    /what-we-do.html#restructuring                   301
+/mergers-acquisitions                          /investment-banking-advisory.html                301
+/capital-raising                               /investment-banking-advisory.html                301
+/debt-advisory                                 /restructuring-debt-advisory.html                301
+/valuation-and-fairness-opinions               /investment-banking-advisory.html                301
+/debt-restructuring-borrower-representation    /restructuring-debt-advisory.html                301
+/debt-restructuring-creditor-representation    /restructuring-debt-advisory.html                301
 
 # Experience
 /mergers-acquisitions-experience               /transactions.html?practice=ma                   301

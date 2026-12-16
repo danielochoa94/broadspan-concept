@@ -1,0 +1,34 @@
+/* Preview-only style options. The defaults (blue photos, navy backgrounds) live in site.css. */
+[data-photos="light"] .tint::before { background: #3f7fe0; opacity: .6; }
+[data-photos="light"] .tint > :is(img, video) { filter: grayscale(.8) contrast(1.02) brightness(1.2); }
+
+[data-photos="color"] .tint::before { display: none; }
+[data-photos="color"] .tint > :is(img, video) { filter: none; }
+
+/* A gray color-blend layer above the navy gradient keeps the whole photo neutral */
+[data-photos="bw"] .tint::before { background: #808080; opacity: 1 !important; }
+[data-photos="bw"] .tint::after { z-index: 0; }
+[data-photos="bw"] .tint > :is(img, video) { filter: grayscale(1) contrast(1.22); }
+
+[data-background="dark"], [data-background="light"] { --navy: #3d4249; --navy-deep: #25292e; --sky: #ccd2da; }
+[data-background] .footer-col { border-left-color: rgba(255, 255, 255, .2); }
+
+/* Redefining the palette inside these blocks flips their light-on-dark text to dark-on-light */
+[data-background="light"] .navy:not(.alliance-hero) { --navy: #dde1e7; --white: var(--blue); --sky: var(--muted); }
+[data-background="light"] .navy:not(.alliance-hero) :is(p.small, .focus-item p, .points p, .principles p, .research-card a) { color: var(--muted); }
+[data-background="light"] .navy:not(.alliance-hero) :is(.fact-list div, .focus-item, .points > div, .principles, .principles li, .research-card a) { border-color: #b9c1cc; }
+[data-background="light"] .navy:not(.alliance-hero) .research { background: #b9c1cc; }
+[data-background="light"] .navy:not(.alliance-hero) .news-item::before { background: #9aa5b4; }
+[data-background="light"] .navy:not(.alliance-hero) mark.tbd { color: var(--ink); background: #fff3b0; }
+
+.style-switcher { position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 4px 20px; padding: 6px; background: #fff; color: var(--ink); box-shadow: 0 12px 40px -8px rgba(6, 23, 44, .55); font-size: 14px; white-space: nowrap; }
+.style-switcher div { display: flex; align-items: center; }
+.style-switcher span { padding: 0 8px 0 10px; color: var(--muted); }
+.style-switcher button { border: 0; padding: 9px 12px; background: none; cursor: pointer; }
+.style-switcher button:hover { background: var(--gray); }
+.style-switcher button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+@media (max-width: 900px) {
+  .style-switcher { flex-direction: column; font-size: 12px; }
+  .style-switcher span { width: 84px; }
+  .style-switcher button { padding: 7px 8px; }
+}

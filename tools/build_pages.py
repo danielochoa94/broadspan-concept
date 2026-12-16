@@ -10,17 +10,25 @@ from html import escape, unescape
 PRODUCTION = os.environ.get('PRODUCTION') == '1'
 BASE_URL = 'https://brocap.com/' if PRODUCTION else 'https://danielochoa94.github.io/broadspan-concept/'
 
-NAV = [('firm.html', 'Who We Are'), ('what-we-do.html', 'What We Do'), ('transactions.html', 'Experience'),
-       ('alliance.html', 'Mergers Alliance'), ('news.html', 'News'), ('contact.html', 'Contact')]
+# A menu group's link opens its first page
+MENU = [
+  ('Who We Are', 'firm.html'),
+  ('What We Do', [('investment-banking-advisory.html', 'Investment Banking Advisory'),
+                  ('restructuring-debt-advisory.html', 'Restructuring and Debt Advisory')]),
+  ('Experience', 'transactions.html'),
+  ('Mergers Alliance', 'alliance.html'),
+  ('News', 'news.html'),
+  ('Contact', 'contact.html'),
+]
+NAV = [p for label, t in MENU for p in ([(t, label)] if isinstance(t, str) else t)]
 
-# BroadSpan Asset Management has its own header menu and footer. A menu group's link opens its first page.
+# BroadSpan Asset Management has its own header menu and footer.
 BSAM_HOME = ('asset-management.html', 'Asset Management')
 BSAM_MENU = [
   ('Firm', [('asset-management-about.html', 'About'), ('asset-management-team.html', 'Team')]),
   ('Strategies', [('asset-management-private-capital.html', 'Private Capital'),
                   ('asset-management-fixed-income.html', 'Fixed Income')]),
   ('Responsible Investing', 'asset-management-responsible-investing.html'),
-  ('Insights', 'asset-management-insights.html'),
   ('Contact', 'asset-management-contact.html'),
 ]
 BSAM_LOGIN = ('asset-management-client-login.html', 'Investor Login')
@@ -95,7 +103,7 @@ LAYOUT = """<!DOCTYPE html>
   <div class="modal-body"></div>
 </dialog>
 <script src="assets/js/site.js?v={js_v}"></script>
-</body>
+{style_switcher}</body>
 </html>"""
 
 FOOTER = """<footer class="site-footer">
@@ -168,9 +176,8 @@ CONCEPT = ('<div class="concept">Design concept<span class="long"> for BroadSpan
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
           'November', 'December']
 SHORT = {'ma': 'M&A', 'restructuring': 'Restructuring', 'placements': 'Capital Raising', 'valuations': 'Valuation'}
-TEAM_GROUPS = [('all', 'All'), ('board', 'Board of Managers'), ('team', 'Investment Banking & Restructuring'),
-               ('advisors', 'Senior Advisors')]
-DEALS_PER_PAGE = 24
+TEAM_GROUPS = [('team', 'Team'), ('advisors', 'Senior Advisors'), ('board', 'Board')]
+DEALS_PER_PAGE = 25
 
 D = json.load(open('src/data/site.json'))
 A = json.load(open('src/data/alliance.json'))
@@ -269,7 +276,8 @@ def person_card(p, cls):
   if cls == 'person':
     extra = (('\n          <span class="ec">Executive Committee</span>' if p['exec'] else '') +
              '\n          <span class="more">View Bio <span class="chev"></span></span>')
-  group = f' data-group="{p["group"]}"' if cls == 'person' else ''
+  # Executives sit on the board and also run deals, so they appear under both tabs
+  group = f' data-group="{"team board" if p["exec"] else p["group"]}"' if cls == 'person' else ''
   return f"""
         <button class="{cls}" type="button" data-person="{p.get('key') or slug(p['name'])}"{group}>{avatar(p)}<span class="n">{esc(p['name'])}</span><span class="t">{esc(p['title'])}</span>{extra}
         </button>"""
@@ -315,9 +323,8 @@ def leadership():
 
 
 def team_tabs():
-  count = lambda k: len(D['team']) if k == 'all' else sum(p['group'] == k for p in D['team'])
-  return ''.join(f'<button type="button" data-group="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(label)}<span>{count(k)}</span></button>'
-                 for k, label in TEAM_GROUPS)
+  return ''.join(f'<button type="button" data-group="{k}" aria-pressed="{"false" if i else "true"}">{esc(label)}</button>'
+                 for i, (k, label) in enumerate(TEAM_GROUPS))
 
 
 def news_list():
@@ -338,11 +345,18 @@ def research():
 
 
 def pins():
-  # Partner pins first so BroadSpan's sit on top where offices overlap (Miami and Fort Lauderdale)
-  return ''.join(f"""
-      <button class="pin{' own' if f['slug'] == 'broadspan' else ''}" type="button" data-firm="{f['slug']}" style="left:{o['x']}%;top:{o['y']}%" aria-label="{esc(f['name'])}, {esc(o['city'])}">
-        <span class="tip"><b>{esc(o['city'])}</b>{esc(f['name'])}</span>
-      </button>""" for f in A['firms'][1:] + A['firms'][:1] for o in f['offices'])
+  out = []
+  # Partner pins first so BroadSpan's sit on top
+  for f in A['firms'][1:] + A['firms'][:1]:
+    own = f['slug'] == 'broadspan'
+    link = 'href="contact.html"' if own else f'href="{f["url"]}" target="_blank" rel="noopener"'
+    tag, attrs = ('a', link) if own or f['url'] else ('button', 'type="button"')
+    for o in [o for o in f['offices'] if 'x' in o]:
+      out.append(f"""
+      <{tag} class="pin{' own' if own else ''}" {attrs} data-firm="{f['slug']}" style="left:{o['x']}%;top:{o['y']}%" aria-label="{esc(f['name'])}, {esc(o['city'])}">
+        <span class="tip"><img src="{f['logo']}" alt=""><b>{esc(o['city'])}</b>{esc(f['name'])}</span>
+      </{tag}>""")
+  return ''.join(out)
 
 
 def members():
@@ -361,9 +375,8 @@ def members():
 
 
 def practice_tabs():
-  tabs = [('all', 'All', len(D['deals']))] + [(k, v, sum(d['practice'] == k for d in D['deals'])) for k, v in D['practices'].items()]
-  return ''.join(f'<button type="button" data-practice="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(label)}<span>{n}</span></button>'
-                 for k, label, n in tabs)
+  return ''.join(f'<button type="button" data-practice="{k}" aria-pressed="{"false" if i else "true"}">{esc(label)}</button>'
+                 for i, (k, label) in enumerate(D['practices'].items()))
 
 
 def options(label, values, key):
@@ -406,7 +419,6 @@ RENDER = {
 
 COUNTS = {
   'stat': lambda k: D['stats'][k],
-  'count': lambda k: f'{sum(d["practice"] == k for d in D["deals"])} transactions',
   'tally': lambda k: sum(d['practice'] == k for d in D['deals']),
   'count-sovereign': lambda _: sum(d['practice'] == 'restructuring' and d['sector'] == 'Sovereign & Public' for d in D['deals']),
   'alliance': lambda k: A['stats'][k],
@@ -619,13 +631,9 @@ def nav_link(h, t, f, indent=6):
   return f'{" " * indent}<a href="{h}"{" aria-current=\"page\"" if h == f else ""}>{t}</a>'
 
 
-def main_nav(f):
-  return '\n'.join([nav_link(h, t, f) for h, t in NAV] + [SISTER_BSAM])
-
-
-def bsam_nav(f):
+def menu_nav(menu, sister, f):
   out = []
-  for label, target in BSAM_MENU:
+  for label, target in menu:
     if isinstance(target, str):
       out.append(nav_link(target, label, f))
       continue
@@ -633,7 +641,7 @@ def bsam_nav(f):
     children = '\n'.join(nav_link(h, t, f, 10) for h, t in target)
     out.append(f'      <div class="nav-group">\n        <a class="nav-parent" href="{target[0][0]}"{current}>{label}</a>\n'
                f'        <div class="nav-menu">\n{children}\n        </div>\n      </div>')
-  return '\n'.join(out + [SISTER_CAPITAL])
+  return '\n'.join(out + [sister])
 
 
 def main():
@@ -646,6 +654,8 @@ def main():
   bsam_footer = BSAM_FOOTER.format(nav=links([(t if isinstance(t, str) else t[0][0], label) for label, t in BSAM_MENU] + [BSAM_LOGIN]),
                                    legal=links(BSAM_LEGAL + [(FORM_ADV, 'Form ADV')]), year=year,
                                    linkedin=LINKEDIN, linkedin_url=LINKEDIN_URL)
+  style_switcher = (f'<link rel="stylesheet" href="assets/css/style-switcher.css?v={version("site/assets/css/style-switcher.css")}">\n'
+                    f'<script src="assets/js/style-switcher.js?v={version("site/assets/js/style-switcher.js")}"></script>\n')
   pages = []
   for f in sorted(os.listdir(src)):
     raw = open(os.path.join(src, f)).read()
@@ -659,10 +669,10 @@ def main():
       site_name='BroadSpan Asset Management' if bsam else 'BroadSpan Capital', logo=BSAM_LOGO if bsam else LOGO,
       footer=bsam_footer if bsam else footer,
       title=esc(m['title']), og_title=esc(m.get('og_title', m['title'])), description=esc(m['description']),
-      page=m['page'], url=page_url(f), base=BASE_URL, nav=bsam_nav(f) if bsam else main_nav(f), body=body,
+      page=m['page'], url=page_url(f), base=BASE_URL, nav=menu_nav(BSAM_MENU, SISTER_CAPITAL, f) if bsam else menu_nav(MENU, SISTER_BSAM, f), body=body,
       robots='index, follow, max-image-preview:large' if PRODUCTION and f != NOT_FOUND else 'noindex, nofollow',
       base_tag=f'<base href="{urlparse(BASE_URL).path}">\n' if f == NOT_FOUND else '',
-      concept='' if PRODUCTION else CONCEPT, preview='' if PRODUCTION else ' data-preview', css_v=version('site/assets/css/site.css'), js_v=version('site/assets/js/site.js'), jsonld=jsonld(f, m))
+      concept='' if PRODUCTION else CONCEPT, style_switcher='' if PRODUCTION else style_switcher, preview='' if PRODUCTION else ' data-preview', css_v=version('site/assets/css/site.css'), js_v=version('site/assets/js/site.js'), jsonld=jsonld(f, m))
     open(os.path.join('site', f), 'w').write(html)
     if f == NOT_FOUND:
       continue

@@ -129,19 +129,23 @@
   if (page === 'firm')
   {
     const tabs = $('#team-tabs');
-    tabs.addEventListener('click', (e) =>
+    const select = (b) =>
     {
-      const b = e.target.closest('button');
-      if (!b)
-      {
-        return;
-      }
       tabs.querySelectorAll('button').forEach((t) => t.setAttribute('aria-pressed', t === b));
       document.querySelectorAll('#team-grid .person').forEach((p) =>
       {
-        p.hidden = b.dataset.group !== 'all' && p.dataset.group !== b.dataset.group;
+        p.hidden = !p.dataset.group.split(' ').includes(b.dataset.group);
       });
+    };
+    tabs.addEventListener('click', (e) =>
+    {
+      const b = e.target.closest('button');
+      if (b)
+      {
+        select(b);
+      }
     });
+    select($('button', tabs));
   }
 
   if (page === 'alliance')
@@ -157,6 +161,18 @@
       const el = e.target.closest('[data-firm]');
       highlight(el && el.dataset.firm);
     }));
+
+    // Touch screens have no hover: the first tap shows the firm, the second opens its site
+    let tapped = null;
+    world.addEventListener('click', (e) =>
+    {
+      const pin = e.target.closest('.pin');
+      if (pin && pin !== tapped && matchMedia('(hover: none)').matches)
+      {
+        e.preventDefault();
+      }
+      tapped = pin;
+    });
   }
 
   if (page === 'contact')
@@ -217,10 +233,12 @@
 
   if (page === 'transactions')
   {
-    const PAGE = 24;
+    const PAGE = 25;
     const params = new URLSearchParams(location.search);
-    const state = { practice: params.get('practice') || 'all', region: '', sector: '', q: '', shown: PAGE };
     const tabs = $('#practice-filter');
+    const practices = [...tabs.children].map((b) => b.dataset.practice);
+    const requested = params.get('practice');
+    const state = { practice: practices.includes(requested) ? requested : practices[0], region: '', sector: '', q: '', shown: PAGE };
     const cards = [...$('#deals').children].map((el) =>
     {
       const detail = $(`#deal-${el.dataset.deal}`);
@@ -229,17 +247,21 @@
       return { el, text };
     });
 
+    // A search covers every practice, so no tab is selected while one is active
     const matches = ({ el, text }) =>
-      (state.practice === 'all' || el.dataset.practice === state.practice) &&
+      (state.q || el.dataset.practice === state.practice) &&
       (!state.region || el.dataset.region === state.region) &&
       (!state.sector || el.dataset.sector === state.sector) &&
       (!state.q || text.includes(state.q));
 
     function render()
     {
-      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.practice === state.practice));
+      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', !state.q && b.dataset.practice === state.practice));
       const active = tabs.querySelector('[aria-pressed="true"]');
-      tabs.scrollTo({ left: Math.max(0, active.offsetLeft - 24), behavior: 'smooth' });
+      if (active)
+      {
+        tabs.scrollTo({ left: Math.max(0, active.offsetLeft - 24), behavior: 'smooth' });
+      }
       let total = 0;
       cards.forEach((c) =>
       {
@@ -247,7 +269,7 @@
       });
       $('#empty').hidden = total > 0;
       $('#result-count').textContent = `${total} transaction${total === 1 ? '' : 's'}`;
-      $('#reset').hidden = state.practice === 'all' && !state.region && !state.sector && !state.q;
+      $('#reset').hidden = !state.region && !state.sector && !state.q;
       $('#more').hidden = total <= state.shown;
     }
 
@@ -255,7 +277,7 @@
     {
       Object.assign(state, patch, { shown: PAGE });
       const url = new URL(location.href);
-      state.practice === 'all' ? url.searchParams.delete('practice') : url.searchParams.set('practice', state.practice);
+      url.searchParams.set('practice', state.practice);
       history.replaceState(null, '', url);
       render();
     };
@@ -265,7 +287,8 @@
       const b = e.target.closest('button');
       if (b)
       {
-        update({ practice: b.dataset.practice });
+        $('#search').value = '';
+        update({ practice: b.dataset.practice, q: '' });
       }
     });
     $('#region-filter').addEventListener('change', (e) => update({ region: e.target.value }));
@@ -276,7 +299,7 @@
       $('#region-filter').value = '';
       $('#sector-filter').value = '';
       $('#search').value = '';
-      update({ practice: 'all', region: '', sector: '', q: '' });
+      update({ region: '', sector: '', q: '' });
     });
     $('#more button').addEventListener('click', () =>
     {

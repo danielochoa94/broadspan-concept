@@ -41,14 +41,14 @@
     {
      "city": "Rio de Janeiro",
      "flag": "br",
-     "x": 35.87,
-     "y": 75.213
+     "x": 36.249,
+     "y": 75.05
     },
     {
      "city": "São Paulo",
      "flag": "br",
-     "x": 34.876,
-     "y": 75.64
+     "x": 34.497,
+     "y": 75.803
     }
    ]
   },
@@ -62,8 +62,8 @@
     {
      "city": "Paris",
      "flag": "fr",
-     "x": 48.952,
-     "y": 27.147
+     "x": 48.857,
+     "y": 27.408
     }
    ]
   },
@@ -112,15 +112,11 @@
     },
     {
      "city": "New York",
-     "flag": "us",
-     "x": 27.01,
-     "y": 33.468
+     "flag": "us"
     },
     {
      "city": "Fort Lauderdale",
-     "flag": "us",
-     "x": 25.248,
-     "y": 43.765
+     "flag": "us"
     }
    ]
   },
@@ -149,8 +145,8 @@
     {
      "city": "Milan",
      "flag": "it",
-     "x": 50.917,
-     "y": 29.845
+     "x": 51.062,
+     "y": 31.028
     }
    ]
   },
@@ -169,15 +165,11 @@
     },
     {
      "city": "London",
-     "flag": "gb",
-     "x": 48.239,
-     "y": 24.968
+     "flag": "gb"
     },
     {
      "city": "Nottingham",
-     "flag": "gb",
-     "x": 47.943,
-     "y": 23.748
+     "flag": "gb"
     }
    ]
   },
@@ -211,9 +203,7 @@
     },
     {
      "city": "Ljubljana",
-     "flag": "si",
-     "x": 52.444,
-     "y": 29.38
+     "flag": "si"
     }
    ]
   },
@@ -262,15 +252,11 @@
     },
     {
      "city": "Orange County",
-     "flag": "us",
-     "x": 14.418,
-     "y": 38.561
+     "flag": "us"
     },
     {
      "city": "Phoenix",
-     "flag": "us",
-     "x": 16.071,
-     "y": 38.728
+     "flag": "us"
     }
    ]
   },
@@ -289,27 +275,19 @@
     },
     {
      "city": "Barcelona",
-     "flag": "es",
-     "x": 48.9,
-     "y": 32.966
+     "flag": "es"
     },
     {
      "city": "Bilbao",
-     "flag": "es",
-     "x": 47.432,
-     "y": 31.544
+     "flag": "es"
     },
     {
      "city": "San Sebastián",
-     "flag": "es",
-     "x": 47.707,
-     "y": 31.502
+     "flag": "es"
     },
     {
      "city": "Pamplona",
-     "flag": "es",
-     "x": 47.803,
-     "y": 31.888
+     "flag": "es"
     }
    ]
   },
@@ -323,8 +301,8 @@
     {
      "city": "Amsterdam",
      "flag": "nl",
-     "x": 49.682,
-     "y": 24.243
+     "x": 49.723,
+     "y": 23.891
     }
    ]
   },
@@ -338,20 +316,16 @@
     {
      "city": "Zurich",
      "flag": "ch",
-     "x": 50.73,
-     "y": 28.336
+     "x": 50.639,
+     "y": 27.244
     },
     {
      "city": "Frankfurt",
-     "flag": "de",
-     "x": 50.771,
-     "y": 26.125
+     "flag": "de"
     },
     {
      "city": "Hamburg",
-     "flag": "de",
-     "x": 51.148,
-     "y": 23.238
+     "flag": "de"
     }
    ]
   },
@@ -385,15 +359,11 @@
     },
     {
      "city": "New Delhi",
-     "flag": "in",
-     "x": 70.462,
-     "y": 42.077
+     "flag": "in"
     },
     {
      "city": "Bengaluru",
-     "flag": "in",
-     "x": 70.573,
-     "y": 52.363
+     "flag": "in"
     }
    ]
   },

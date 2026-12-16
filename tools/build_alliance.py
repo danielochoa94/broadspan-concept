@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 LON0, LON1, LAT0, LAT1 = -168, 180, 76, -56
 W = 1400
 STEP = 7
+PIN_GAP = 25
 
 # slug, name, website, logo file, established, offices as (city, flag, lat, lon); the first office is the HQ
 FIRMS = [
@@ -119,6 +120,29 @@ def build_map():
   print(f'world-dots.svg: {len(dots)} dots, {W}x{H}, {len(svg) // 1024}KB')
 
 
+def mapped(slug, offices):
+  """BroadSpan shows every office on the map; partners show only their HQ."""
+  return offices if slug == 'broadspan' else offices[:1]
+
+
+def spread(points):
+  """Nudges overlapping pins apart, so every pin can be hovered and clicked at the cost of exact location."""
+  pts = [list(p) for p in points]
+  for _ in range(500):
+    moved = False
+    for i, a in enumerate(pts):
+      for b in pts[i + 1:]:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        dist = math.hypot(dx, dy)
+        if dist < PIN_GAP - .1:
+          push = (PIN_GAP - dist) / 2 / dist
+          a[0], a[1], b[0], b[1] = a[0] - dx * push, a[1] - dy * push, b[0] + dx * push, b[1] + dy * push
+          moved = True
+    if not moved:
+      break
+  return pts
+
+
 def build_logo(slug, src):
   im = Image.open(f'ref/alliance/{src}').convert('RGBA')
   if slug == 'bacp':
@@ -137,15 +161,20 @@ def build_logo(slug, src):
 def main():
   build_map()
   os.makedirs('site/assets/img/alliance', exist_ok=True)
+  pins = iter(spread([project(lon, lat) for firm in FIRMS for _, _, lat, lon in mapped(firm[0], firm[5])]))
   firms = []
   for slug, name, url, logo, est, offices in FIRMS:
     build_logo(slug, logo)
+    places = [{'city': c, 'flag': f} for c, f, _, _ in offices]
+    for place, (x, y) in zip(mapped(slug, places), pins):
+      place.update(x=round(x / W * 100, 3), y=round(y / H * 100, 3))
     firms.append({
       'slug': slug, 'name': name, 'url': url, 'logo': f'assets/img/alliance/{slug}.png', 'est': est,
-      'offices': [{'city': c, 'flag': f, 'x': round(project(lon, lat)[0] / W * 100, 3),
-                   'y': round(project(lon, lat)[1] / H * 100, 3)} for c, f, lat, lon in offices]})
+      'offices': places})
     for _, f, _, _ in offices:
       shutil.copy(f'ref/flags/{f}.svg', f'site/assets/img/flags/{f}.svg')
+  alliance_logo = Image.open('ref/alliance/logo-MA-white.png').convert('RGBA')
+  alliance_logo.crop(alliance_logo.getbbox()).save('site/assets/img/alliance/mergers-alliance-white.png', optimize=True)
   stats = {'firms': len(firms), 'offices': sum(len(f['offices']) for f in firms),
            'countries': len({o['flag'] for f in firms for o in f['offices']}), 'deals': ALLIANCE_DEALS, 'value': ALLIANCE_VALUE}
   open('src/data/alliance.json', 'w').write(json.dumps({'stats': stats, 'firms': firms}, ensure_ascii=False, indent=1) + '\n')
