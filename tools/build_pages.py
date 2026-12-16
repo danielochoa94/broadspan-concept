@@ -507,6 +507,8 @@ def jsonld(f, m):
     crumbs = [('Home', BASE_URL)]
     if m['page'] == 'deal':
       crumbs += [('Experience', page_url('transactions.html')), (m.get('og_title', m['title']), url)]
+    elif m['page'] == 'release':
+      crumbs += [('News & Research', page_url('news.html')), (m.get('og_title', m['title']), url)]
     elif f.startswith('asset-management'):
       crumbs += [(BSAM_HOME[1], page_url(BSAM_HOME[0]))] + ([(BSAM_PAGES[f], url)] if f != BSAM_HOME[0] else [])
     else:

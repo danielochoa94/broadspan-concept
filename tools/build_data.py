@@ -211,6 +211,12 @@ NEWS_PAGES = {
   '20150410-Grenada-Steering-Committee-Confirms-Key-Restructuring-Terms-Agreed-in-Principle.pdf': 'grenada',
 }
 
+# Press releases that aren't about a transaction
+RELEASE_PAGES = {
+  'BroadSpan-Fabricio-Negrao.pdf': 'news-fabricio-negrao.html',
+  'BSC-Mexico-Announcement.pdf': 'news-mexico-expansion.html',
+}
+
 
 def slug(s):
   ascii_s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
@@ -224,10 +230,11 @@ def deal_page(name, year, desc):
 
 def news_page(n):
   # brocap.com links the ERS announcement to the Córdoba PDF, so match it by title first.
-  if 'ERS' in n['title']:
+  if re.search(r'\bERS\b', n['title']):
     return 'deal-puerto-rico-ers.html'
-  slug = NEWS_PAGES.get(n['pdf'].rsplit('/', 1)[1])
-  return slug and f'deal-{slug}.html'
+  pdf = n['pdf'].rsplit('/', 1)[1]
+  slug = NEWS_PAGES.get(pdf)
+  return f'deal-{slug}.html' if slug else RELEASE_PAGES.get(pdf)
 
 
 def trim_logo(src, dst):
