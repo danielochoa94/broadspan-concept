@@ -610,7 +610,7 @@ mark.tbd { background: #fff3b0; color: #6b5300; padding: 0 .2em; font-style: nor
 
 .tag { display: inline-block; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); }
 .person .tag { margin-top: 10px; }
-.banner .eyebrow, .hero .eyebrow { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
+.banner .eyebrow, .hero .eyebrow { display: block; margin-bottom: 16px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--white); text-shadow: 0 1px 10px rgba(6, 23, 44, .55); }
 .hero-actions { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
 .hero-actions .btn.fill { background: var(--white); color: var(--navy); border-color: var(--white); }
 .hero-actions .btn.fill:hover { background: transparent; color: var(--white); }
