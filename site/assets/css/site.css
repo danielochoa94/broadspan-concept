@@ -321,6 +321,8 @@ dialog.modal[open] { animation: rise .3s ease-out; }
 .bio-head .avatar { width: 132px; flex: none; }
 .bio-head h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 300; color: var(--blue); line-height: 1.15; }
 .bio-head p { margin-top: 6px; color: var(--muted); }
+.bio-linkedin { display: inline-flex; margin-left: 10px; vertical-align: -.25em; color: var(--brand); transition: color .2s; }
+.bio-linkedin:hover { color: var(--blue); }
 .modal-body .copy p { font-weight: 300; color: #2c333c; }
 .modal-body .copy p + p { margin-top: 16px; }
 .modal-meta { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }

@@ -182,6 +182,8 @@ DEALS_PER_PAGE = 25
 D = json.load(open('src/data/site.json'))
 A = json.load(open('src/data/alliance.json'))
 BSAM = json.load(open('src/data/bsam.json'))
+# Kept apart from site.json, which build_data.py regenerates from the scraped site
+PROFILES = json.load(open('src/data/linkedin.json'))
 DEALS = {d['id']: d for d in D['deals']}
 
 
@@ -195,6 +197,9 @@ def slug(s):
 
 # Prefixed so BSAM bios (written for asset management) don't collide with the same person's BroadSpan bio
 BSAM_TEAM = [{**p, 'key': 'bsam-' + slug(p['name']), 'exec': False} for p in BSAM['team']]
+for p in D['team'] + BSAM_TEAM:
+  p['linkedin'] = PROFILES.get(p['name'])
+assert not (unknown := set(PROFILES) - {p['name'] for p in D['team'] + BSAM_TEAM}), f'LinkedIn names not on the team: {unknown}'
 
 
 def month_year(o, short=False):
@@ -286,8 +291,10 @@ def person_card(p, cls):
 def person_bio(p):
   langs = f'<p class="modal-meta">Languages: {esc(p["languages"])}</p>' if p.get('languages') else ''
   bio = ''.join(f'<p>{esc(b)}</p>' for b in p['bio'])
+  li = (f' <a class="bio-linkedin" href="{esc(p["linkedin"])}" target="_blank" rel="noopener" aria-label="{esc(p["name"])} on LinkedIn">'
+        f'{LINKEDIN}</a>' if p.get('linkedin') else '')
   return f"""
-      <div class="bio-head">{avatar(p, lazy=True)}<div><h2>{esc(p['name'])}</h2><p>{esc(p['title'])}{', ' + esc(p['strategy']) if p.get('strategy') else ''}{' · Executive Committee' if p['exec'] else ''}</p></div></div>
+      <div class="bio-head">{avatar(p, lazy=True)}<div><h2>{esc(p['name'])}</h2><p>{esc(p['title'])}{', ' + esc(p['strategy']) if p.get('strategy') else ''}{' · Executive Committee' if p['exec'] else ''}{li}</p></div></div>
       <div class="copy">{bio}</div>
       {langs}"""
 
@@ -518,7 +525,8 @@ def jsonld(f, m):
   graph.append(webpage)
   if m['page'] == 'firm':
     graph += [{'@type': 'Person', 'name': p['name'], 'jobTitle': p['title'], 'worksFor': org, 'description': p['bio'][0],
-               **({'image': BASE_URL + p['img']} if p.get('img') else {})} for p in D['team']]
+               **({'image': BASE_URL + p['img']} if p.get('img') else {}),
+               **({'sameAs': [p['linkedin']]} if p.get('linkedin') else {})} for p in D['team']]
   # Escape "<" so no string can close the script element early
   return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
 
