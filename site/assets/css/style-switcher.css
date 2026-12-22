@@ -19,6 +19,7 @@
 [data-background="light"] .navy:not(.alliance-hero) :is(.fact-list div, .focus-item, .points > div, .principles, .principles li, .research-card a) { border-color: #b9c1cc; }
 [data-background="light"] .navy:not(.alliance-hero) .research { background: #b9c1cc; }
 [data-background="light"] .navy:not(.alliance-hero) .news-item::before { background: #9aa5b4; }
+[data-background="light"] .navy .alliance-logo { filter: brightness(0) opacity(.75); }
 [data-background="light"] .navy:not(.alliance-hero) mark.tbd { color: var(--ink); background: #fff3b0; }
 
 .style-switcher { position: fixed; z-index: 60; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 4px 20px; padding: 6px; background: #fff; color: var(--ink); box-shadow: 0 12px 40px -8px rgba(6, 23, 44, .55); font-size: 14px; white-space: nowrap; }

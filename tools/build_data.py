@@ -40,10 +40,10 @@ COUNTRY_FIX = {
 REGIONS = {
   'Brazil': ['Brazil'],
   'Mexico': ['Mexico'],
-  'South America': ['Argentina', 'Colombia', 'Ecuador', 'Peru', 'Bolivia'],
+  'South America': ['Argentina', 'Colombia', 'Ecuador', 'Peru', 'Bolivia', 'Uruguay'],
   'Central America': ['Costa Rica', 'El Salvador', 'Guatemala', 'Honduras', 'Panama', 'Belize'],
   'Caribbean': ['Trinidad & Tobago', 'Dominican Republic', 'Puerto Rico', 'Barbados', 'Jamaica', 'Grenada',
-                'Curaçao', 'Antigua', 'St. Lucia', 'Haiti', 'Bahamas', 'St. Kitts & Nevis', 'Caribbean',
+                'Curaçao', 'Antigua', 'St. Lucia', 'Haiti', 'Bahamas', 'St. Kitts & Nevis', 'St. Maarten', 'Cayman Islands', 'Caribbean',
                 'Trinidad, Barbados & Jamaica', 'Trinidad & Tobago, Barbados'],
   'U.S. & Europe': ['United States', 'Spain', 'Switzerland'],
 }
@@ -57,8 +57,8 @@ SECTORS = [
   ('Technology, Media & Telecom', r'tech|software|telecom|broadband|cable|media|publishing|broadcast|printing|office'),
   ('Industrials & Chemicals', r'industr|chemical|agrochem|cement|construction|packaging|manufactur|automotive|'
                               r'environment|conglomerate'),
-  ('Consumer, Health & Education', r'pharma|health|retail|beverage|beer|consumer|education|hospitality|real estate|'
-                                    r'agribusiness'),
+  ('Hospitality & Real Estate', r'hospitality|real estate'),
+  ('Consumer, Health & Education', r'pharma|health|retail|beverage|beer|consumer|education|agribusiness'),
 ]
 
 PRACTICES = {
@@ -137,6 +137,7 @@ FLAGS = {
   'Argentina': 'ar', 'El Salvador': 'sv', 'Curaçao': 'cw', 'Panama': 'pa', 'Jamaica': 'jm', 'Grenada': 'gd',
   'Guatemala': 'gt', 'Antigua': 'ag', 'St. Lucia': 'lc', 'Haiti': 'ht', 'Bahamas': 'bs', 'Honduras': 'hn', 'Peru': 'pe',
   'Ecuador': 'ec', 'Switzerland': 'ch', 'St. Kitts & Nevis': 'kn', 'Bolivia': 'bo',
+  'Uruguay': 'uy', 'St. Maarten': 'sx', 'Cayman Islands': 'ky',
   'Trinidad, Barbados & Jamaica': 'tt bb jm', 'Trinidad & Tobago, Barbados': 'tt bb',
 }
 
@@ -281,6 +282,15 @@ def logo_for(d, used):
     return None
 
 
+def added_deals():
+  """Deals BroadSpan sent after the scrape; ref/ doesn't have them."""
+  return [{
+    'name': d['name'], 'client': d['name'], 'practice': d['practice'], 'country': d['country'],
+    'region': REGION_OF[d['country']], 'sector': d['sector'], 'year': d['year'], 'month': d['month'],
+    'value': None, 'usd': None, 'desc': d['desc'], 'logo': d['logo'], 'flags': FLAGS[d['country']].split(), 'page': None,
+  } for d in json.load(open('tools/added_deals.json', encoding='utf-8'))]
+
+
 def deals():
   out = []
   used = set()
@@ -311,6 +321,7 @@ def deals():
       'flags': FLAGS.get(country, '').split(),
       'page': deal_page(name, year, desc),
     })
+  out += added_deals()
   out.sort(key=lambda d: (-(d['year'] or 0), -(d['month'] or 0)))
   seen = {}
   for d in out:
@@ -388,7 +399,8 @@ def main():
   d, n, t = deals(), news(), team()
   os.makedirs('site/assets/img/flags', exist_ok=True)
   for code in {c for x in d for c in x['flags']}:
-    shutil.copy(f'ref/flags/{code}.svg', f'site/assets/img/flags/{code}.svg')
+    if os.path.exists(f'ref/flags/{code}.svg'):  # flags for added deals live only in site/
+      shutil.copy(f'ref/flags/{code}.svg', f'site/assets/img/flags/{code}.svg')
   featured = []
   for name, line1, line2, role in FEATURED:
     deal = next(x for x in d if x['name'] == name)

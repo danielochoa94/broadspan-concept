@@ -7,7 +7,7 @@
   --slate: #4f5457;
   --ink: #1b2129;
   --muted: #5b6573;
-  --gray: #f2f3f5;
+  --gray: #e6e9ee;
   --line: #e1e4e9;
   --divider: #c3cad5;
   --heading: clamp(32px, 3.4vw, 48px);
@@ -422,6 +422,7 @@ dialog.modal[open] { animation: rise .3s ease-out; }
 @media (max-width: 640px) { .research { grid-template-columns: 1fr; } }
 
 /* Mergers Alliance */
+.alliance-logo { width: clamp(200px, 17vw, 240px); height: auto; margin: 0 auto clamp(40px, 4vw, 64px); }
 .alliance-hero { padding: clamp(36px, 3.5vw, 56px) 0 clamp(64px, 7vw, 104px); }
 .alliance-intro { padding: 0 var(--edge); }
 .alliance-intro h1 img { width: clamp(220px, 20vw, 280px); }

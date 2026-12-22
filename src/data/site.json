@@ -21,10 +21,68 @@
   "Infrastructure & Logistics",
   "Technology, Media & Telecom",
   "Industrials & Chemicals",
+  "Hospitality & Real Estate",
   "Consumer, Health & Education",
   "Other"
  ],
  "deals": [
+  {
+   "name": "Parce Rum",
+   "client": "Parce Rum",
+   "practice": "valuations",
+   "country": "Colombia",
+   "region": "South America",
+   "sector": "Consumer, Health & Education",
+   "year": 2026,
+   "month": 8,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/parce-rum.png",
+   "flags": [
+    "co"
+   ],
+   "page": null,
+   "id": "parce-rum-2026"
+  },
+  {
+   "name": "Dock Brasil",
+   "client": "Dock Brasil",
+   "practice": "ma",
+   "country": "Brazil",
+   "region": "Brazil",
+   "sector": "Infrastructure & Logistics",
+   "year": 2026,
+   "month": 7,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital acted as financial advisor to Dock Brasil on the sale of 100% of its shares to OceanPact.",
+   "logo": "assets/img/deals/logos/dock-brasil.png",
+   "flags": [
+    "br"
+   ],
+   "page": null,
+   "id": "dock-brasil-2026"
+  },
+  {
+   "name": "GWIC",
+   "client": "GWIC",
+   "practice": "placements",
+   "country": "Guatemala",
+   "region": "Central America",
+   "sector": "Energy & Natural Resources",
+   "year": 2026,
+   "month": 7,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital acted as financial advisor to GWIC on the acquisition of a 65% stake in Agua del Mariscal.",
+   "logo": "assets/img/deals/logos/gwic.png",
+   "flags": [
+    "gt"
+   ],
+   "page": null,
+   "id": "gwic-2026"
+  },
   {
    "name": "Instacredit",
    "client": "Instacredit",
@@ -88,7 +146,7 @@
    "practice": "restructuring",
    "country": "Honduras",
    "region": "Central America",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2025,
    "month": 11,
    "value": null,
@@ -100,6 +158,44 @@
    ],
    "page": null,
    "id": "indura-beach-golf-resort-phase-i-2025"
+  },
+  {
+   "name": "NCB (Cayman)",
+   "client": "NCB (Cayman)",
+   "practice": "valuations",
+   "country": "Cayman Islands",
+   "region": "Caribbean",
+   "sector": "Financial Services",
+   "year": 2025,
+   "month": 10,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital provided a fairness opinion to NCB shareholders.",
+   "logo": "assets/img/deals/logos/ncb-cayman.png",
+   "flags": [
+    "ky"
+   ],
+   "page": null,
+   "id": "ncb-cayman-2025"
+  },
+  {
+   "name": "Rainforest Adventures",
+   "client": "Rainforest Adventures",
+   "practice": "restructuring",
+   "country": "St. Maarten",
+   "region": "Caribbean",
+   "sector": "Consumer, Health & Education",
+   "year": 2025,
+   "month": 5,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital acted as financial advisor to Rainforest Adventures.",
+   "logo": "assets/img/deals/logos/rainforest-adventures.png",
+   "flags": [
+    "sx"
+   ],
+   "page": null,
+   "id": "rainforest-adventures-2025"
   },
   {
    "name": "Bancolombia",
@@ -121,6 +217,63 @@
    "id": "bancolombia"
   },
   {
+   "name": "Global Food Corp.",
+   "client": "Global Food Corp.",
+   "practice": "ma",
+   "country": "United States",
+   "region": "U.S. & Europe",
+   "sector": "Consumer, Health & Education",
+   "year": 2025,
+   "month": 2,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital acted as financial advisor to Global Food Corp. on the sale of 70% of its shares to Burris Logistics.",
+   "logo": "assets/img/deals/logos/global-food-corp.png",
+   "flags": [
+    "us"
+   ],
+   "page": null,
+   "id": "global-food-corp-2025"
+  },
+  {
+   "name": "Angostura",
+   "client": "Angostura",
+   "practice": "valuations",
+   "country": "Trinidad & Tobago",
+   "region": "Caribbean",
+   "sector": "Consumer, Health & Education",
+   "year": 2025,
+   "month": 1,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/angostura.png",
+   "flags": [
+    "tt"
+   ],
+   "page": null,
+   "id": "angostura-2025"
+  },
+  {
+   "name": "Stampo Internacional, S.A.",
+   "client": "Stampo Internacional, S.A.",
+   "practice": "valuations",
+   "country": "Guatemala",
+   "region": "Central America",
+   "sector": "Industrials & Chemicals",
+   "year": 2025,
+   "month": 1,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/stampo.png",
+   "flags": [
+    "gt"
+   ],
+   "page": null,
+   "id": "stampo-internacional-s-a-2025"
+  },
+  {
    "name": "Boa Praça",
    "client": "Grupo Boa Praça",
    "practice": "ma",
@@ -138,6 +291,25 @@
    ],
    "page": "deal-boa-praca.html",
    "id": "boa-praca"
+  },
+  {
+   "name": "Altius Group",
+   "client": "Altius Group",
+   "practice": "valuations",
+   "country": "Uruguay",
+   "region": "South America",
+   "sector": "Infrastructure & Logistics",
+   "year": 2024,
+   "month": 10,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/altius-group.png",
+   "flags": [
+    "uy"
+   ],
+   "page": null,
+   "id": "altius-group-2024"
   },
   {
    "name": "Grupo Imsa",
@@ -214,6 +386,63 @@
    ],
    "page": "deal-arsal.html",
    "id": "arsal"
+  },
+  {
+   "name": "Colonial Life Insurance Company (Trinidad) Limited (CLICO)",
+   "client": "Colonial Life Insurance Company (Trinidad) Limited (CLICO)",
+   "practice": "ma",
+   "country": "Trinidad & Tobago",
+   "region": "Caribbean",
+   "sector": "Financial Services",
+   "year": 2023,
+   "month": 12,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital acted as financial advisor to CLICO on the sale of a stake to MHTL.",
+   "logo": "assets/img/deals/logos/clico.png",
+   "flags": [
+    "tt"
+   ],
+   "page": null,
+   "id": "colonial-life-insurance-company-trinidad-limited-clico-2023"
+  },
+  {
+   "name": "Glacial",
+   "client": "Glacial",
+   "practice": "valuations",
+   "country": "Mexico",
+   "region": "Mexico",
+   "sector": "Industrials & Chemicals",
+   "year": 2023,
+   "month": 9,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/glacial.png",
+   "flags": [
+    "mx"
+   ],
+   "page": null,
+   "id": "glacial-2023"
+  },
+  {
+   "name": "Grupo Fortaleza",
+   "client": "Grupo Fortaleza",
+   "practice": "valuations",
+   "country": "Bolivia",
+   "region": "South America",
+   "sector": "Financial Services",
+   "year": 2023,
+   "month": 7,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/grupo-fortaleza.png",
+   "flags": [
+    "bo"
+   ],
+   "page": null,
+   "id": "grupo-fortaleza-2023"
   },
   {
    "name": "Crédito Real USA Finance",
@@ -311,6 +540,44 @@
    "id": "colfire"
   },
   {
+   "name": "Grupo Landim (Frigorífico Landim)",
+   "client": "Grupo Landim (Frigorífico Landim)",
+   "practice": "valuations",
+   "country": "Brazil",
+   "region": "Brazil",
+   "sector": "Consumer, Health & Education",
+   "year": 2022,
+   "month": 9,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/grupo-landim.png",
+   "flags": [
+    "br"
+   ],
+   "page": null,
+   "id": "grupo-landim-frigorifico-landim-2022"
+  },
+  {
+   "name": "Olarena",
+   "client": "Olarena",
+   "practice": "valuations",
+   "country": "Mexico",
+   "region": "Mexico",
+   "sector": "Consumer, Health & Education",
+   "year": 2022,
+   "month": 9,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/olarena.png",
+   "flags": [
+    "mx"
+   ],
+   "page": null,
+   "id": "olarena-2022"
+  },
+  {
    "name": "Banco di Caribe",
    "client": "Central Bank of Curacao and Sint Maarten",
    "practice": "ma",
@@ -328,6 +595,25 @@
    ],
    "page": "deal-banco-di-caribe.html",
    "id": "banco-di-caribe"
+  },
+  {
+   "name": "Confeitaria Colombo",
+   "client": "Confeitaria Colombo",
+   "practice": "valuations",
+   "country": "Brazil",
+   "region": "Brazil",
+   "sector": "Consumer, Health & Education",
+   "year": 2022,
+   "month": 5,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/confeitaria-colombo.png",
+   "flags": [
+    "br"
+   ],
+   "page": null,
+   "id": "confeitaria-colombo-2022"
   },
   {
    "name": "Servicarga",
@@ -360,12 +646,31 @@
    "value": "US$3 billion",
    "usd": 3000.0,
    "desc": "BroadSpan acted as exclusive financial advisor to the UBS Puerto Rico Family of Funds (the “Funds”) with respect to the restructuring of the debt of the Employees Retirement System of the Government of Puerto Rico (“ERS\").",
-   "logo": "assets/img/logos/puerto-rico.png",
+   "logo": "assets/img/deals/logos/puerto-rico-seal.png",
    "flags": [
     "pr"
    ],
    "page": "deal-puerto-rico-ers.html",
    "id": "puerto-rico-ers"
+  },
+  {
+   "name": "Perto",
+   "client": "Perto",
+   "practice": "valuations",
+   "country": "Brazil",
+   "region": "Brazil",
+   "sector": "Technology, Media & Telecom",
+   "year": 2021,
+   "month": 10,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/perto.png",
+   "flags": [
+    "br"
+   ],
+   "page": null,
+   "id": "perto-2021"
   },
   {
    "name": "Province of Buenos Aires",
@@ -385,6 +690,25 @@
    ],
    "page": "deal-buenos-aires.html",
    "id": "buenos-aires"
+  },
+  {
+   "name": "meutudo",
+   "client": "meutudo",
+   "practice": "valuations",
+   "country": "Brazil",
+   "region": "Brazil",
+   "sector": "Financial Services",
+   "year": 2021,
+   "month": 9,
+   "value": null,
+   "usd": null,
+   "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+   "logo": "assets/img/deals/logos/meutudo.png",
+   "flags": [
+    "br"
+   ],
+   "page": null,
+   "id": "meutudo-2021"
   },
   {
    "name": "Milfra",
@@ -924,7 +1248,7 @@
    "practice": "restructuring",
    "country": "Dominican Republic",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2017,
    "month": 7,
    "value": "US$189.5 million",
@@ -981,7 +1305,7 @@
    "practice": "ma",
    "country": "Trinidad & Tobago",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2016,
    "month": 9,
    "value": null,
@@ -1038,7 +1362,7 @@
    "practice": "ma",
    "country": "Antigua",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2016,
    "month": 6,
    "value": null,
@@ -1266,7 +1590,7 @@
    "practice": "ma",
    "country": "Brazil",
    "region": "Brazil",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2015,
    "month": 5,
    "value": null,
@@ -1399,7 +1723,7 @@
    "practice": "valuations",
    "country": "Trinidad & Tobago",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2014,
    "month": 3,
    "value": null,
@@ -1437,7 +1761,7 @@
    "practice": "ma",
    "country": "Barbados",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2014,
    "month": 2,
    "value": "US$53 million",
@@ -1532,7 +1856,7 @@
    "practice": "ma",
    "country": "Barbados",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2013,
    "month": 12,
    "value": null,
@@ -1589,7 +1913,7 @@
    "practice": "restructuring",
    "country": "Panama",
    "region": "Central America",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2013,
    "month": 7,
    "value": "US$220 million",
@@ -1798,7 +2122,7 @@
    "practice": "ma",
    "country": "Barbados",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2012,
    "month": 7,
    "value": null,
@@ -1933,7 +2257,7 @@
    "practice": "ma",
    "country": "St. Lucia",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2011,
    "month": 12,
    "value": null,
@@ -2047,7 +2371,7 @@
    "practice": "ma",
    "country": "Brazil",
    "region": "Brazil",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2011,
    "month": 3,
    "value": null,
@@ -2275,7 +2599,7 @@
    "practice": "valuations",
    "country": "Brazil",
    "region": "Brazil",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2009,
    "month": 10,
    "value": null,
@@ -2313,7 +2637,7 @@
    "practice": "restructuring",
    "country": "Dominican Republic",
    "region": "Caribbean",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2009,
    "month": 5,
    "value": "US$250 million",
@@ -2332,7 +2656,7 @@
    "practice": "valuations",
    "country": "Brazil",
    "region": "Brazil",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2009,
    "month": 5,
    "value": null,
@@ -2751,7 +3075,7 @@
    "practice": "valuations",
    "country": "Brazil",
    "region": "Brazil",
-   "sector": "Consumer, Health & Education",
+   "sector": "Hospitality & Real Estate",
    "year": 2006,
    "month": 8,
    "value": null,
@@ -3281,7 +3605,7 @@
    "line1": "Advising the UBS Puerto Rico Family of Funds",
    "line2": "on the restructuring of the Employees Retirement System’s debt",
    "role": "Exclusive Financial Advisor",
-   "logo": "assets/img/logos/puerto-rico.png",
+   "logo": "assets/img/deals/logos/puerto-rico-seal.png",
    "value": "US$3 billion",
    "year": 2022,
    "country": "Puerto Rico",
@@ -4069,6 +4393,6 @@
   }
  ],
  "stats": {
-  "deals": 168
+  "deals": 185
  }
 }

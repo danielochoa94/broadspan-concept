@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Dock Brasil",
+  "practice": "ma",
+  "country": "Brazil",
+  "sector": "Infrastructure & Logistics",
+  "year": 2026,
+  "month": 7,
+  "desc": "BroadSpan Capital acted as financial advisor to Dock Brasil on the sale of 100% of its shares to OceanPact.",
+  "logo": "assets/img/deals/logos/dock-brasil.png"
+ },
+ {
+  "name": "GWIC",
+  "practice": "placements",
+  "country": "Guatemala",
+  "sector": "Energy & Natural Resources",
+  "year": 2026,
+  "month": 7,
+  "desc": "BroadSpan Capital acted as financial advisor to GWIC on the acquisition of a 65% stake in Agua del Mariscal.",
+  "logo": "assets/img/deals/logos/gwic.png"
+ },
+ {
+  "name": "Global Food Corp.",
+  "practice": "ma",
+  "country": "United States",
+  "sector": "Consumer, Health & Education",
+  "year": 2025,
+  "month": 2,
+  "desc": "BroadSpan Capital acted as financial advisor to Global Food Corp. on the sale of 70% of its shares to Burris Logistics.",
+  "logo": "assets/img/deals/logos/global-food-corp.png"
+ },
+ {
+  "name": "Colonial Life Insurance Company (Trinidad) Limited (CLICO)",
+  "practice": "ma",
+  "country": "Trinidad & Tobago",
+  "sector": "Financial Services",
+  "year": 2023,
+  "month": 12,
+  "desc": "BroadSpan Capital acted as financial advisor to CLICO on the sale of a stake to MHTL.",
+  "logo": "assets/img/deals/logos/clico.png"
+ },
+ {
+  "name": "Rainforest Adventures",
+  "practice": "restructuring",
+  "country": "St. Maarten",
+  "sector": "Consumer, Health & Education",
+  "year": 2025,
+  "month": 5,
+  "desc": "BroadSpan Capital acted as financial advisor to Rainforest Adventures.",
+  "logo": "assets/img/deals/logos/rainforest-adventures.png"
+ },
+ {
+  "name": "Parce Rum",
+  "practice": "valuations",
+  "country": "Colombia",
+  "sector": "Consumer, Health & Education",
+  "year": 2026,
+  "month": 8,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/parce-rum.png"
+ },
+ {
+  "name": "NCB (Cayman)",
+  "practice": "valuations",
+  "country": "Cayman Islands",
+  "sector": "Financial Services",
+  "year": 2025,
+  "month": 10,
+  "desc": "BroadSpan Capital provided a fairness opinion to NCB shareholders.",
+  "logo": "assets/img/deals/logos/ncb-cayman.png"
+ },
+ {
+  "name": "Angostura",
+  "practice": "valuations",
+  "country": "Trinidad & Tobago",
+  "sector": "Consumer, Health & Education",
+  "year": 2025,
+  "month": 1,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/angostura.png"
+ },
+ {
+  "name": "Stampo Internacional, S.A.",
+  "practice": "valuations",
+  "country": "Guatemala",
+  "sector": "Industrials & Chemicals",
+  "year": 2025,
+  "month": 1,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/stampo.png"
+ },
+ {
+  "name": "Altius Group",
+  "practice": "valuations",
+  "country": "Uruguay",
+  "sector": "Infrastructure & Logistics",
+  "year": 2024,
+  "month": 10,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/altius-group.png"
+ },
+ {
+  "name": "Glacial",
+  "practice": "valuations",
+  "country": "Mexico",
+  "sector": "Industrials & Chemicals",
+  "year": 2023,
+  "month": 9,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/glacial.png"
+ },
+ {
+  "name": "Grupo Fortaleza",
+  "practice": "valuations",
+  "country": "Bolivia",
+  "sector": "Financial Services",
+  "year": 2023,
+  "month": 7,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/grupo-fortaleza.png"
+ },
+ {
+  "name": "Grupo Landim (Frigorífico Landim)",
+  "practice": "valuations",
+  "country": "Brazil",
+  "sector": "Consumer, Health & Education",
+  "year": 2022,
+  "month": 9,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/grupo-landim.png"
+ },
+ {
+  "name": "Olarena",
+  "practice": "valuations",
+  "country": "Mexico",
+  "sector": "Consumer, Health & Education",
+  "year": 2022,
+  "month": 9,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/olarena.png"
+ },
+ {
+  "name": "Confeitaria Colombo",
+  "practice": "valuations",
+  "country": "Brazil",
+  "sector": "Consumer, Health & Education",
+  "year": 2022,
+  "month": 5,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/confeitaria-colombo.png"
+ },
+ {
+  "name": "Perto",
+  "practice": "valuations",
+  "country": "Brazil",
+  "sector": "Technology, Media & Telecom",
+  "year": 2021,
+  "month": 10,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/perto.png"
+ },
+ {
+  "name": "meutudo",
+  "practice": "valuations",
+  "country": "Brazil",
+  "sector": "Financial Services",
+  "year": 2021,
+  "month": 9,
+  "desc": "BroadSpan Capital prepared a valuation of the Company's operations.",
+  "logo": "assets/img/deals/logos/meutudo.png"
+ }
+]
